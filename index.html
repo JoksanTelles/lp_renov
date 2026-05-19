@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Renov | Control Financiero</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    
+    <!-- Tailwind CSS (CDN para exportación estática) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'renov-blue': '#0f172a',
+                        'renov-blue-light': '#1e293b',
+                        'renov-gold': '#c5a059',
+                        'renov-gold-light': '#dfc28c',
+                        'renov-gold-dark': '#926b3a',
+                    },
+                    fontFamily: {
+                        'renov-sans': ['Inter', 'sans-serif'],
+                        'renov-serif': ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS & Utilities -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .renov-heading-1 {
+                @apply font-renov-sans font-black leading-[1.1] tracking-tight text-[clamp(2.5rem,8vw,4.5rem)];
+            }
+            .renov-heading-2 {
+                @apply font-renov-sans font-extrabold leading-tight text-renov-blue text-[clamp(2rem,5vw,3rem)];
+            }
+            .renov-button {
+                @apply inline-block px-10 py-5 bg-renov-blue text-white font-bold uppercase tracking-wider transition-all duration-300 no-underline cursor-pointer;
+            }
+            .renov-button:hover {
+                @apply bg-renov-gold;
+            }
+            .renov-container {
+                @apply max-w-[80rem] mx-auto;
+            }
+        }
+        
+        html { scroll-behavior: smooth; }
+        body { margin: 0; padding: 0; overflow-x: hidden; }
+    </style>
+</head>
+<body class="min-h-screen bg-white font-renov-sans text-zinc-800">
+    <main class="min-h-screen">
+        <!-- SECCIÓN: CONTEXTO Y REALIDAD -->
+        <section class="relative min-h-screen flex items-center bg-renov-blue overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg" alt="High-end corporate meeting" class="w-full h-full object-cover opacity-5" />
+                <div class="absolute inset-0 bg-gradient-to-r from-renov-blue via-renov-blue/95 to-transparent"></div>
+            </div>
+
+            <div class="renov-container flex flex-col gap-8 justify-center items-center relative z-10 px-6 md:px-8 lg:px-16 py-16 md:py-20 space-y-12 md:space-y-16">
+                <div class="max-w-4xl space-y-8">
+                    <h1 class="renov-heading-1 text-center text-white !text-4xl md:!text-5xl lg:!text-7xl !leading-[1.1] uppercase">
+                        Abrir negocios es más fácil que <span class="text-renov-gold">mantener ganancias diarias</span>
+                    </h1>
+
+                    <div class="flex flex-col justify-center items-center gap-y-6">
+                        <div class="flex items-center gap-4 text-renov-gold">
+                            <span class="material-icons text-4xl">warning</span>
+                            <p class="text-xl md:text-2xl text-zinc-300 font-medium">En México el 80% de los negocios pierden dinero a diario por:</p>
+                        </div>
+                        <ul class="px-4 md:px-8 py-4 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-lg md:text-xl text-zinc-100 leading-relaxed italic">
+                            <li class="flex items-start gap-3"><span class="material-icons text-renov-gold mt-1">check_circle</span><span>Falta de preparación administrativa</span></li>
+                            <li class="flex items-start gap-3"><span class="material-icons text-renov-gold mt-1">check_circle</span><span>Confiarse demasiado legalmente</span></li>
+                            <li class="flex items-start gap-3"><span class="material-icons text-renov-gold mt-1">check_circle</span><span>Manipular números contables</span></li>
+                            <li class="flex items-start gap-3"><span class="material-icons text-renov-gold mt-1">check_circle</span><span>Descuidar gastos diarios</span></li>
+                            <li class="flex items-start gap-3"><span class="material-icons text-renov-gold mt-1">check_circle</span><span>Hacer compras emocionales</span></li>
+                            <li class="flex items-start gap-3"><span class="material-icons text-renov-gold mt-1">check_circle</span><span>Sacar costos mal</span></li>
+                            <li class="flex items-start gap-3"><span class="material-icons text-renov-gold mt-1">check_circle</span><span>Pagar muchos sueldos</span></li>
+                            <li class="flex items-start gap-3"><span class="material-icons text-renov-gold mt-1">check_circle</span><span>Invertir con riesgos</span></li>
+                        </ul>
+                        <div class="flex flex-col justify-center items-center gap-2 py-4">
+                            <p class="flex text-xl md:text-2xl items-center gap-3 font-bold text-white text-center">Y sobre todo...</p>
+                            <p class="text-xl md:text-2xl text-zinc-100 text-center leading-relaxed italic space-y-2">Crecer ventas sin proteger ganancias diarias.</p>
+                        </div>
+
+                        <a href="#" class="btn-open-modal mx-auto bg-[#c5a059] hover:bg-[#dfc28c] text-white transition-colors inline-flex justify-center items-center gap-4 text-lg md:text-2xl px-8 md:px-12 py-5 md:py-6 uppercase font-semibold w-full sm:w-auto text-center">
+                            <span class="material-icons">calendar_month</span> Agendar Diagnóstico Gratis
+                        </a>
+                        <div class="flex items-start gap-3">
+                            <span class="material-icons text-renov-gold text-lg">verified</span>
+                            <p class="max-w-md text-white text-lg text-center">
+                                <span class="font-bold">Resultados garantizados.</span> Desde los primeros 7 días notarás resultados financieros reales en tu operación.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: ACTIVACIÓN / DIAGNÓSTICO -->
+        <section class="py-16 md:py-24 bg-white relative">
+            <div class="renov-container px-8">
+                <div class="max-w-4xl mx-auto text-center space-y-16">
+                    <div class="space-y-6">
+                        <h2 class="renov-heading-2 text-3xl md:text-4xl lg:text-6xl uppercase leading-tight text-renov-blue">
+                            Agenda tu llamada de <span class="text-renov-gold">Diagnóstico Financiero</span> Gratis
+                        </h2>
+                        <p class="text-lg lg:text-2xl text-zinc-500 max-w-3xl mx-auto leading-relaxed">
+                            Dedica 30 minutos para asegurar el futuro financiero de tu negocio y proteger las ganancias que generan tu empresa y tu vida personal.
+                        </p>
+                    </div>
+
+                    <div class="space-y-8 bg-zinc-50 px-6 md:px-12 py-10 md:py-16 rounded-3xl border border-zinc-100">
+                        <p class="max-w-2xl mx-auto text-2xl md:text-3xl font-bold text-renov-blue uppercase tracking-tight">
+                            La mayoría de negocios creen tener control financiero porque...
+                        </p>
+                        <div class="flex flex-col justify-center max-w-2xl mx-auto gap-6">
+                            <div class="flex items-start w-full gap-4 bg-white p-6 rounded-2xl shadow-sm border border-zinc-100 hover:border-renov-gold transition-colors">
+                                <span class="material-icons text-renov-gold text-3xl mt-0.5">cancel</span>
+                                <div class="text-left text-lg text-zinc-800 leading-relaxed"><strong>Usan hojas de cálculo con Excel</strong>, pero terminan siendo archivos interminables que no reflejan sus verdaderas ganancias diarias.</div>
+                            </div>
+                            <div class="flex items-start w-full gap-4 bg-white p-6 rounded-2xl shadow-sm border border-zinc-100 hover:border-renov-gold transition-colors">
+                                <span class="material-icons text-renov-gold text-3xl mt-0.5">cancel</span>
+                                <div class="text-left text-lg text-zinc-800 leading-relaxed"><strong>Registran cada ingreso en su caja registradora</strong>, pero jamás detectan las fugas de dinero.</div>
+                            </div>
+                            <div class="flex items-start w-full gap-4 bg-white p-6 rounded-2xl shadow-sm border border-zinc-100 hover:border-renov-gold transition-colors">
+                                <span class="material-icons text-renov-gold text-3xl mt-0.5">cancel</span>
+                                <div class="text-left text-lg text-zinc-800 leading-relaxed"><strong>Tienen un contador que les lleva su contabilidad</strong>, pero sólo se enfoca en pagar impuestos y no en multiplicar su rentabilidad.</div>
+                            </div>
+                            <div class="flex items-start w-full gap-4 bg-white p-6 rounded-2xl shadow-sm border border-zinc-100 hover:border-renov-gold transition-colors">
+                                <span class="material-icons text-renov-gold text-3xl mt-0.5">cancel</span>
+                                <div class="text-left text-lg text-zinc-800 leading-relaxed"><strong>Crean reportes de ventas</strong>, pero esconden los costos reales de su operación.</div>
+                            </div>
+                            <div class="flex items-start w-full gap-4 bg-white p-6 rounded-2xl shadow-sm border border-zinc-100 hover:border-renov-gold transition-colors">
+                                <span class="material-icons text-renov-gold text-3xl mt-0.5">cancel</span>
+                                <div class="text-left text-lg text-zinc-800 leading-relaxed"><strong>Tienen sistemas administrativos</strong>, pero terminan por ser costosos y genéricos; lo que complica la operación sin dar claridad financiera.</div>
+                            </div>
+                        </div>
+                        <p class="text-xl text-zinc-500 italic pt-4">NADA de esto te garantiza que realmente estés protegiendo tus ganancias diarias.</p>
+                    </div>
+
+                    <div class="space-y-8 max-w-3xl mx-auto">
+                        <div class="space-y-2">
+                            <p class="text-2xl md:text-3xl font-black text-renov-blue uppercase tracking-tighter">El problema no es trabajar más.</p>
+                            <p class="text-xl md:text-2xl text-zinc-500">Es operar sin un sistema financiero diseñado para darte control real.</p>
+                        </div>
+                        <div class="py-4">
+                            <p class="text-xl md:text-2xl font-bold text-renov-blue italic">Por eso desarrollamos la técnica:</p>
+                            <h3 class="renov-heading-2 py-4 text-4xl md:text-6xl text-renov-gold uppercase">RENOV Control Financiero</h3>
+                        </div>
+                        <p class="text-lg md:text-xl text-zinc-600 leading-relaxed">
+                            Durante 9 años hemos ayudado a más de <strong>520 negocios</strong> en Chihuahua, Monterrey, Guadalajara y distintos estados de México a corregir fugas financieras, recuperar control y tomar mejores decisiones con su dinero.
+                        </p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <a href="#" class="btn-open-modal renov-button !bg-renov-blue !text-white hover:!bg-renov-gold transition-all hover:scale-105 inline-flex justify-center items-center gap-4 text-lg md:text-2xl px-8 md:px-16 py-5 md:py-8 shadow-2xl shadow-renov-blue/20 w-full sm:w-auto text-center">
+                            <span class="material-icons">calendar_month</span> Agendar Diagnóstico Gratis
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 pt-16 border-t border-zinc-100 text-left">
+                        <div class="space-y-4">
+                            <h4 class="text-xl font-bold text-renov-blue flex items-center gap-2"><span class="material-icons text-renov-gold">payments</span> Inversión y Resultados</h4>
+                            <p class="text-zinc-500 text-lg leading-relaxed">Si al finalizar la llamada decides trabajar con nosotros, será un placer acompañarte. Nuestros servicios comienzan desde <strong>$10,000 MXN</strong> e incluyen acompañamiento enfocado en resultados.</p>
+                        </div>
+                        <div class="space-y-4">
+                            <h4 class="text-xl font-bold text-renov-blue flex items-center gap-2"><span class="material-icons text-renov-blue">chat</span> ¿Tienes menos presupuesto?</h4>
+                            <p class="text-zinc-500 text-lg leading-relaxed">Escríbenos por <strong>WhatsApp</strong> y te ayudamos a encontrar un plan de arranque adaptado a tu negocio.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: PERFIL DE CLIENTE -->
+        <section class="py-16 md:py-24 bg-renov-gold text-white relative overflow-hidden">
+            <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none">
+                <span class="material-icons text-[25rem] translate-y-1/4 translate-x-1/4">groups</span>
+            </div>
+            <div class="renov-container px-8 relative z-10">
+                <div class="flex flex-col lg:flex-row items-center gap-12 md:gap-20">
+                    <div class="lg:w-3/5 space-y-8 md:space-y-10">
+                        <h2 class="renov-heading-2 !text-white text-3xl md:text-4xl lg:text-7xl uppercase leading-tight text-center md:text-left">
+                            ¿Para quién es la <br class="hidden md:block" /> Técnica RENOV?
+                        </h2>
+                        <p class="text-xl md:text-2xl lg:text-3xl text-white/90 leading-relaxed font-light text-center md:text-left">
+                            Funciona para <strong>Fabricantes, distribuidores, restaurantes, imprentas, constructoras, negocios de comida</strong> o similares que <strong>ya venden arriba de $30,000 pesos</strong> y tienen <strong>más de 2 empleados</strong>.
+                        </p>
+                    </div>
+                    <div class="lg:w-2/5">
+                        <div class="bg-renov-blue p-8 md:p-12 text-white relative shadow-2xl mt-8 lg:mt-0">
+                            <div class="absolute -top-4 -left-4 w-12 h-12 bg-white flex items-center justify-center">
+                                <span class="material-icons text-zinc-800">format_quote</span>
+                            </div>
+                            <p class="text-xl md:text-2xl lg:text-3xl italic font-light leading-relaxed">
+                                "Somos directos, transparentes y realistas porque solo así lograrás tus metas más fácil."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1 — DISPONIBILIDAD / PROPUESTA CENTRAL -->
+        <section class="py-16 md:py-32 bg-white relative overflow-hidden">
+            <div class="absolute right-0 top-0 opacity-5 pointer-events-none">
+                <span class="material-icons text-[30rem] -translate-y-1/4 translate-x-1/4">account_balance_wallet</span>
+            </div>
+            <div class="renov-container px-8 relative z-10">
+                <div class="text-center max-w-4xl mx-auto space-y-8 mb-12 md:mb-20">
+                    <span class="text-renov-gold font-bold tracking-widest uppercase flex items-center justify-center gap-3 text-sm md:text-base">Propuesta Central</span>
+                    <h2 class="renov-heading-1 !text-4xl md:!text-5xl lg:!text-7xl !leading-[1.1] text-renov-blue">
+                        RENOV entra a tu negocio y corrige lo que está <span class="text-renov-gold italic">drenando tu dinero</span>
+                    </h2>
+                    <p class="text-lg md:text-2xl text-zinc-600 font-medium leading-relaxed">
+                        No somos "asesores" teóricos ni consultores que solo te dejan tareas. Nosotros intervenimos y nos ensuciamos las manos en tu operación.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                    <div class="bg-zinc-50 p-6 md:p-10 lg:p-14 border border-zinc-100 relative overflow-hidden group hover:border-zinc-300 transition-colors">
+                        <span class="inline-block px-4 py-1 bg-zinc-200 text-zinc-600 font-bold uppercase tracking-wider text-xs md:text-sm mb-6 md:mb-8">Un asesor tradicional</span>
+                        <ul class="space-y-6 md:space-y-8">
+                            <li class="flex items-start gap-4 text-zinc-500 text-lg md:text-xl"><span class="material-icons text-zinc-300 mt-1">cancel</span>Te da consejos y teorías financieras genéricas.</li>
+                            <li class="flex items-start gap-4 text-zinc-500 text-lg md:text-xl"><span class="material-icons text-zinc-300 mt-1">cancel</span>Te entrega reportes y plantillas complejas para que tú las llenes.</li>
+                            <li class="flex items-start gap-4 text-zinc-500 text-lg md:text-xl"><span class="material-icons text-zinc-300 mt-1">cancel</span>Solo señala los problemas, sin involucrarse en solucionarlos.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-renov-blue p-6 md:p-10 lg:p-14 relative overflow-hidden shadow-2xl group">
+                        <div class="absolute -right-10 -bottom-10 opacity-10 group-hover:scale-110 transition-transform duration-700 pointer-events-none">
+                            <span class="material-icons text-[15rem] text-white">troubleshoot</span>
+                        </div>
+                        <span class="inline-block px-4 py-1 bg-renov-gold text-renov-blue font-bold uppercase tracking-wider text-xs md:text-sm mb-6 md:mb-8 relative z-10">Con RENOV</span>
+                        <ul class="space-y-6 md:space-y-8 relative z-10">
+                            <li class="flex items-start gap-4 text-white text-lg md:text-xl"><span class="material-icons text-renov-gold mt-1">check_circle</span>Intervenimos directamente en tu negocio para revisar la raíz del problema.</li>
+                            <li class="flex items-start gap-4 text-white text-lg md:text-xl"><span class="material-icons text-renov-gold mt-1">check_circle</span>Detectamos fugas reales e implementamos controles comprobados.</li>
+                            <li class="flex items-start gap-4 text-white text-lg md:text-xl"><span class="material-icons text-renov-gold mt-1">check_circle</span>Recuperamos el control y te acompañamos hasta lograr la rentabilidad.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="w-full max-w-2xl mx-auto flex flex-col text-center items-center gap-6 py-16 md:py-24">
+                    <h2 class="renov-heading-2 text-renov-blue !text-2xl lg:!text-4xl uppercase">Solicita un diagnóstico financiero real de tu negocio</h2>
+                    <p class="text-lg md:text-xl text-zinc-500 mx-auto leading-relaxed">
+                        Analizamos cómo entra, se mueve y se pierde tu dinero para identificar decisiones que afectan tu rentabilidad. Sin plantillas genéricas.
+                    </p>
+                    <div class="pt-6 w-full md:w-auto">
+                        <a href="#" class="btn-open-modal renov-button !bg-renov-gold text-white hover:bg-renov-gold text-lg md:text-xl px-8 md:px-12 py-5 md:py-6 inline-flex justify-center items-center gap-3 w-full sm:w-auto text-center">
+                            <span class="material-icons">analytics</span> Agendar Diagnóstico
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4 — RESULTADO / TRANSFORMACIÓN -->
+        <section class="py-16 md:py-32 bg-renov-blue overflow-hidden relative">
+            <div class="renov-container px-8 flex flex-col items-center text-center relative z-10">
+                <div class="max-w-4xl space-y-6 md:space-y-8 mb-12 md:mb-20">
+                    <span class="text-renov-gold font-bold tracking-widest uppercase text-sm md:text-base">La Transformación</span>
+                    <h2 class="renov-heading-1 !text-4xl md:!text-5xl lg:!text-7xl !leading-[1.1] text-white">De incertidumbre a control total en 9 semanas</h2>
+                    <p class="text-lg md:text-2xl text-zinc-300 font-light leading-relaxed">Implementamos un sistema financiero que transforma tu operación desde los cimientos:</p>
+                </div>
+
+                <ul class="w-full max-w-2xl mx-auto space-y-4 md:space-y-6 mb-16 md:mb-24 text-left">
+                    <li class="flex items-center gap-4 md:gap-6 text-lg md:text-2xl text-white font-light bg-white/5 md:bg-transparent p-4 md:p-0 rounded-2xl md:rounded-none"><div class="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-renov-gold flex items-center justify-center border border-renov-gold shrink-0 shadow-lg"><span class="material-icons text-white text-2xl md:text-3xl">auto_graph</span></div><span class="leading-snug">Claridad absoluta de números y decisiones</span></li>
+                    <li class="flex items-center gap-4 md:gap-6 text-lg md:text-2xl text-white font-light bg-white/5 md:bg-transparent p-4 md:p-0 rounded-2xl md:rounded-none"><div class="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-renov-gold flex items-center justify-center border border-renov-gold shrink-0 shadow-lg"><span class="material-icons text-white text-2xl md:text-3xl">cleaning_services</span></div><span class="leading-snug">Eliminación de fugas y gastos innecesarios</span></li>
+                    <li class="flex items-center gap-4 md:gap-6 text-lg md:text-2xl text-white font-light bg-white/5 md:bg-transparent p-4 md:p-0 rounded-2xl md:rounded-none"><div class="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-renov-gold flex items-center justify-center border border-renov-gold shrink-0 shadow-lg"><span class="material-icons text-white text-2xl md:text-3xl">gavel</span></div><span class="leading-snug">Reducción de riesgos fiscales y legales</span></li>
+                    <li class="flex items-center gap-4 md:gap-6 text-lg md:text-2xl text-white font-light bg-white/5 md:bg-transparent p-4 md:p-0 rounded-2xl md:rounded-none"><div class="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-renov-gold flex items-center justify-center border border-renov-gold shrink-0 shadow-lg"><span class="material-icons text-white text-2xl md:text-3xl">settings_suggest</span></div><span class="leading-snug">Sistema estructurado y replicable</span></li>
+                </ul>
+
+                <a href="#" class="btn-open-modal renov-button bg-renov-gold text-renov-blue px-8 md:px-12 py-5 md:py-6 text-lg md:text-xl uppercase font-bold tracking-widest inline-flex justify-center items-center gap-3 shadow-2xl hover:scale-105 transition-transform w-full sm:w-auto text-center">
+                    <span class="material-icons">flag</span> Comenzar mi transformación
+                </a>
+            </div>
+        </section>
+
+        <!-- NUEVA SECCIÓN — CASOS DE ÉXITO -->
+        <section class="py-16 md:py-32 bg-zinc-50 relative">
+            <div class="renov-container px-8 relative z-10">
+                <div class="max-w-3xl mx-auto text-center mb-16 md:mb-24 space-y-6">
+                    <span class="text-renov-gold font-bold tracking-widest uppercase text-sm border border-renov-gold/30 rounded-full px-4 py-1.5 bg-renov-gold/5 inline-block">Casos de Éxito</span>
+                    <h2 class="renov-heading-2 !text-4xl md:!text-5xl lg:!text-6xl text-renov-blue">Resultados reales en negocios como el tuyo</h2>
+                    <p class="text-lg md:text-2xl text-zinc-500 font-light">Muestra de cómo otros dueños pasaron de desorden financiero a control total.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+                    <div class="bg-white rounded-3xl shadow-sm border border-zinc-100 hover:shadow-2xl hover:shadow-renov-blue/5 transition-all duration-300 group flex flex-col h-full"><div class="p-6 md:p-12 space-y-6 md:space-y-8 flex-grow"><div class="flex items-center justify-between"><span class="text-renov-gold font-bold uppercase tracking-widest text-xs flex items-center gap-2 bg-renov-gold/10 px-4 py-2 rounded-lg"><span class="material-icons text-base">restaurant</span>Retail / Alimentos</span><span class="material-icons text-4xl md:text-5xl text-zinc-100 group-hover:text-renov-gold/20 transition-colors">restaurant</span></div><h4 class="text-2xl md:text-3xl font-black text-renov-blue leading-tight uppercase">Ventas altas sin liquidez</h4><div class="space-y-4 md:space-y-6"><div><span class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Situación</span><p class="text-zinc-600 text-base md:text-lg leading-relaxed">Vendía bien pero no tenía dinero en cuenta para pagar proveedores.</p></div><div><span class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Intervención</span><p class="text-zinc-600 text-base md:text-lg leading-relaxed">Se detectaron fugas masivas en gastos operativos y robo hormiga.</p></div></div></div><div class="bg-renov-blue p-6 md:p-12 rounded-b-3xl text-white flex items-start gap-4 mt-auto"><span class="material-icons text-renov-gold text-3xl md:text-4xl mt-1">auto_graph</span><div><span class="block text-xs font-bold text-renov-gold uppercase tracking-wider mb-2">Resultado</span><p class="text-lg md:text-xl font-medium leading-relaxed">Recuperó 15% de utilidad neta en 4 semanas.</p></div></div></div>
+                    <div class="bg-white rounded-3xl shadow-sm border border-zinc-100 hover:shadow-2xl hover:shadow-renov-blue/5 transition-all duration-300 group flex flex-col h-full"><div class="p-6 md:p-12 space-y-6 md:space-y-8 flex-grow"><div class="flex items-center justify-between"><span class="text-renov-gold font-bold uppercase tracking-widest text-xs flex items-center gap-2 bg-renov-gold/10 px-4 py-2 rounded-lg"><span class="material-icons text-base">campaign</span>Agencia / Servicios</span><span class="material-icons text-4xl md:text-5xl text-zinc-100 group-hover:text-renov-gold/20 transition-colors">campaign</span></div><h4 class="text-2xl md:text-3xl font-black text-renov-blue leading-tight uppercase">Caos por crecimiento</h4><div class="space-y-4 md:space-y-6"><div><span class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Situación</span><p class="text-zinc-600 text-base md:text-lg leading-relaxed">Al subir las ventas, el dueño perdió el control de sus costos fijos.</p></div><div><span class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Intervención</span><p class="text-zinc-600 text-base md:text-lg leading-relaxed">Implementación de Sistema Eje Central y tableros de metas diarias.</p></div></div></div><div class="bg-renov-blue p-6 md:p-12 rounded-b-3xl text-white flex items-start gap-4 mt-auto"><span class="material-icons text-renov-gold text-3xl md:text-4xl mt-1">auto_graph</span><div><span class="block text-xs font-bold text-renov-gold uppercase tracking-wider mb-2">Resultado</span><p class="text-lg md:text-xl font-medium leading-relaxed">Estabilidad financiera y 3 meses de flujo proyectado.</p></div></div></div>
+                    <div class="bg-white rounded-3xl shadow-sm border border-zinc-100 hover:shadow-2xl hover:shadow-renov-blue/5 transition-all duration-300 group flex flex-col h-full"><div class="p-6 md:p-12 space-y-6 md:space-y-8 flex-grow"><div class="flex items-center justify-between"><span class="text-renov-gold font-bold uppercase tracking-widest text-xs flex items-center gap-2 bg-renov-gold/10 px-4 py-2 rounded-lg"><span class="material-icons text-base">construction</span>Construcción</span><span class="material-icons text-4xl md:text-5xl text-zinc-100 group-hover:text-renov-gold/20 transition-colors">construction</span></div><h4 class="text-2xl md:text-3xl font-black text-renov-blue leading-tight uppercase">Riesgo fiscal oculto</h4><div class="space-y-4 md:space-y-6"><div><span class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Situación</span><p class="text-zinc-600 text-base md:text-lg leading-relaxed">Inversiones emocionales que generaron un riesgo ante el SAT de >1M.</p></div><div><span class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Intervención</span><p class="text-zinc-600 text-base md:text-lg leading-relaxed">Auditoría patrimonial y reestructura legal-contable inmediata.</p></div></div></div><div class="bg-renov-blue p-6 md:p-12 rounded-b-3xl text-white flex items-start gap-4 mt-auto"><span class="material-icons text-renov-gold text-3xl md:text-4xl mt-1">auto_graph</span><div><span class="block text-xs font-bold text-renov-gold uppercase tracking-wider mb-2">Resultado</span><p class="text-lg md:text-xl font-medium leading-relaxed">Evitó multas millonarias y salvó la empresa.</p></div></div></div>
+                    <div class="bg-white rounded-3xl shadow-sm border border-zinc-100 hover:shadow-2xl hover:shadow-renov-blue/5 transition-all duration-300 group flex flex-col h-full"><div class="p-6 md:p-12 space-y-6 md:space-y-8 flex-grow"><div class="flex items-center justify-between"><span class="text-renov-gold font-bold uppercase tracking-widest text-xs flex items-center gap-2 bg-renov-gold/10 px-4 py-2 rounded-lg"><span class="material-icons text-base">factory</span>Fabricante</span><span class="material-icons text-4xl md:text-5xl text-zinc-100 group-hover:text-renov-gold/20 transition-colors">factory</span></div><h4 class="text-2xl md:text-3xl font-black text-renov-blue leading-tight uppercase">Gastos altos repentinos</h4><div class="space-y-4 md:space-y-6"><div><span class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Situación</span><p class="text-zinc-600 text-base md:text-lg leading-relaxed">Multa por despido injustificado. Pago de 65mil pesos por 1 empleado que solo trabajó 1 mes.</p></div><div><span class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Intervención</span><p class="text-zinc-600 text-base md:text-lg leading-relaxed">Diseño del sistema candado laboral para proteger al dueño de empleados aprovechados que trabajan poco, son improductivos y además al irse son un riesgo legal para el dueño.</p></div></div></div><div class="bg-renov-blue p-6 md:p-12 rounded-b-3xl text-white flex items-start gap-4 mt-auto"><span class="material-icons text-renov-gold text-3xl md:text-4xl mt-1">auto_graph</span><div><span class="block text-xs font-bold text-renov-gold uppercase tracking-wider mb-2">Resultado</span><p class="text-lg md:text-xl font-medium leading-relaxed">Protegió el futuro del negocio evitando riesgos de demandas laborales costosas que afecten liquidez anual o provoquen endeudamiento.</p></div></div></div>
+                </div>
+                <div class="mt-16 md:mt-20 text-center space-y-6 w-full md:w-auto">
+                    <a href="#" class="btn-open-modal renov-button !bg-renov-blue !text-white hover:!bg-renov-gold px-8 md:px-12 py-5 md:py-6 text-lg md:text-xl inline-flex justify-center items-center gap-3 shadow-xl hover:scale-105 transition-transform w-full sm:w-auto text-center">
+                        <span class="material-icons">trending_up</span> Quiero resultados así en mi negocio
+                    </a>
+                    <p class="text-zinc-500 italic text-base md:text-lg">Diagnóstico basado en tus datos reales, no en suposiciones.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5 & 6 — MÉTODO Y ENTREGABLES -->
+        <section class="py-16 md:py-32 bg-renov-blue text-white relative overflow-hidden">
+            <div class="absolute inset-0 opacity-5 pointer-events-none">
+                <img src="https://images.pexels.com/photos/3182759/pexels-photo-3182759.jpeg" alt="Strategic planning" class="w-full h-full object-cover" />
+            </div>
+            <div class="absolute right-0 bottom-0 opacity-5 pointer-events-none">
+                <span class="material-icons text-[40rem] translate-y-1/4 translate-x-1/4">inventory_2</span>
+            </div>
+
+            <div class="renov-container px-8 relative z-10">
+                <div class="mb-6 md:mb-12">
+                    <h2 class="renov-heading-2 !text-white text-center mb-4 md:mb-8 uppercase tracking-widest">Así funciona RENOV</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                        <div class="bg-white/5 border border-white/10 p-8 md:p-10 rounded-3xl relative overflow-hidden group hover:bg-white/10 transition-colors"><span class="text-8xl md:text-9xl font-black text-white/5 absolute -top-4 md:-top-8 -right-2 md:-right-4 group-hover:text-renov-gold/10 transition-colors pointer-events-none">01</span><div class="space-y-4 md:space-y-6 relative z-10"><div class="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-renov-gold flex items-center justify-center"><span class="material-icons text-white text-2xl md:text-3xl">biotech</span></div><h4 class="text-xl md:text-2xl font-bold text-white uppercase">Diagnóstico profundo</h4><p class="text-zinc-400 text-base md:text-lg leading-relaxed">Radiografía financiera completa: gastos, deudas, flujo y riesgos.</p></div></div>
+                        <div class="bg-white/5 border border-white/10 p-8 md:p-10 rounded-3xl relative overflow-hidden group hover:bg-white/10 transition-colors"><span class="text-8xl md:text-9xl font-black text-white/5 absolute -top-4 md:-top-8 -right-2 md:-right-4 group-hover:text-renov-gold/10 transition-colors pointer-events-none">02</span><div class="space-y-4 md:space-y-6 relative z-10"><div class="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-renov-gold flex items-center justify-center"><span class="material-icons text-white text-2xl md:text-3xl">architecture</span></div><h4 class="text-xl md:text-2xl font-bold text-white uppercase">Implementación de correcciones</h4><p class="text-zinc-400 text-base md:text-lg leading-relaxed">Construimos el “Sistema Eje Central”: control, estructura y optimización.</p></div></div>
+                        <div class="bg-white/5 border border-white/10 p-8 md:p-10 rounded-3xl relative overflow-hidden group hover:bg-white/10 transition-colors"><span class="text-8xl md:text-9xl font-black text-white/5 absolute -top-4 md:-top-8 -right-2 md:-right-4 group-hover:text-renov-gold/10 transition-colors pointer-events-none">03</span><div class="space-y-4 md:space-y-6 relative z-10"><div class="w-12 h-12 md:w-16 md:h-16 rounded-xl md:rounded-2xl bg-renov-gold flex items-center justify-center"><span class="material-icons text-white text-2xl md:text-3xl">emoji_events</span></div><h4 class="text-xl md:text-2xl font-bold text-white uppercase">Resultado final</h4><p class="text-zinc-400 text-base md:text-lg leading-relaxed">Sistema diseñado para tener un negocio sin fugas, con control real y crecimiento predecible.</p></div></div>
+                    </div>
+                </div>
+
+                <div class="pt-4 md:pt-8">
+                    <div class="text-center space-y-6 mb-4 md:mb-8 max-w-3xl mx-auto">
+                        <span class="text-renov-gold font-bold tracking-widest uppercase text-sm border border-renov-gold/30 rounded-full px-4 py-1.5 bg-renov-gold/5 inline-block">Entregables</span>
+                        <h2 class="renov-heading-2 !text-white !text-4xl md:!text-5xl lg:!text-6xl">Construimos un sistema completo</h2>
+                        <p class="text-lg md:text-2xl text-zinc-400 font-light">No solo corregimos finanzas, te damos las herramientas para mantener el control.</p>
+                    </div>
+
+                    <div class="flex flex-col gap-4 md:gap-6 max-w-2xl mx-auto mb-16 md:mb-24">
+                        <div class="flex items-start gap-3 md:gap-4 p-5 md:p-6 rounded-xl md:rounded-2xl bg-zinc-800/50 border border-white/5 hover:border-renov-gold/30 transition-colors"><span class="material-icons text-renov-gold text-2xl md:text-3xl shrink-0 mt-0.5 md:mt-1">menu_book</span><span class="text-base md:text-lg text-zinc-300 font-medium leading-snug">Instructivos financieros, fiscales y contables</span></div>
+                        <div class="flex items-start gap-3 md:gap-4 p-5 md:p-6 rounded-xl md:rounded-2xl bg-zinc-800/50 border border-white/5 hover:border-renov-gold/30 transition-colors"><span class="material-icons text-renov-gold text-2xl md:text-3xl shrink-0 mt-0.5 md:mt-1">assignment</span><span class="text-base md:text-lg text-zinc-300 font-medium leading-snug">Manual de procesos del negocio</span></div>
+                        <div class="flex items-start gap-3 md:gap-4 p-5 md:p-6 rounded-xl md:rounded-2xl bg-zinc-800/50 border border-white/5 hover:border-renov-gold/30 transition-colors"><span class="material-icons text-renov-gold text-2xl md:text-3xl shrink-0 mt-0.5 md:mt-1">add_chart</span><span class="text-base md:text-lg text-zinc-300 font-medium leading-snug">Plan para aumentar ganancias libres</span></div>
+                        <div class="flex items-start gap-3 md:gap-4 p-5 md:p-6 rounded-xl md:rounded-2xl bg-zinc-800/50 border border-white/5 hover:border-renov-gold/30 transition-colors"><span class="material-icons text-renov-gold text-2xl md:text-3xl shrink-0 mt-0.5 md:mt-1">construction</span><span class="text-base md:text-lg text-zinc-300 font-medium leading-snug">Herramientas prácticas de control</span></div>
+                        <div class="flex items-start gap-3 md:gap-4 p-5 md:p-6 rounded-xl md:rounded-2xl bg-zinc-800/50 border border-white/5 hover:border-renov-gold/30 transition-colors"><span class="material-icons text-renov-gold text-2xl md:text-3xl shrink-0 mt-0.5 md:mt-1">table_chart</span><span class="text-base md:text-lg text-zinc-300 font-medium leading-snug">Estructura administrativa lista para usar</span></div>
+                        <div class="flex items-start gap-3 md:gap-4 p-5 md:p-6 rounded-xl md:rounded-2xl bg-zinc-800/50 border border-white/5 hover:border-renov-gold/30 transition-colors"><span class="material-icons text-renov-gold text-2xl md:text-3xl shrink-0 mt-0.5 md:mt-1">school</span><span class="text-base md:text-lg text-zinc-300 font-medium leading-snug">Formación del dueño y su equipo</span></div>
+                    </div>
+
+                    <div class="max-w-4xl mx-auto text-center space-y-8 p-8 md:p-16">
+                        <div class="space-y-8 w-full md:w-auto">
+                            <h3 class="text-3xl md:text-5xl font-black text-white uppercase tracking-tight">¿Listo para construir tu sistema?</h3>
+                            <a href="#" class="btn-open-modal renov-button bg-renov-gold text-renov-blue px-8 md:px-12 py-5 md:py-6 text-lg md:text-xl uppercase font-bold tracking-widest inline-flex justify-center items-center gap-3 shadow-2xl hover:scale-105 transition-transform w-full sm:w-auto text-center">
+                                <span class="material-icons">rocket_launch</span> Tomar el control de mi dinero
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 7 — PLANES / COMPARATIVA -->
+        <section class="py-16 md:py-32 bg-zinc-50">
+            <div class="renov-container px-8">
+                <h2 class="renov-heading-2 text-center text-3xl md:text-5xl mb-12 md:mb-24">Elige el nivel de intervención</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                    <!-- FUGA CERO -->
+                    <div class="bg-white p-8 md:p-12 flex flex-col space-y-8 border border-zinc-200 hover:border-renov-gold transition-colors group rounded-2xl md:rounded-none">
+                        <div class="space-y-4 grow">
+                            <div class="flex justify-between items-start"><h3 class="text-xl md:text-2xl font-black text-renov-blue uppercase">FUGA CERO</h3></div>
+                            <p class="text-3xl md:text-4xl font-black text-renov-blue">$10,000</p>
+                            <p class="text-base md:text-lg italic font-bold text-zinc-500 underline decoration-renov-gold underline-offset-4">“Radiografía del dinero en tu negocio”</p>
+                            <p class="text-base md:text-lg text-zinc-600">👉 Detectamos exactamente dónde se pierde el dinero y te damos pasos para corregirlo</p>
+                            <div class="pt-8 border-t border-zinc-100 flex items-center gap-3"><span class="material-icons text-zinc-400 text-sm">visibility</span><p class="text-xs md:text-sm text-zinc-400">Y obtienes claridad en gastos, sueldos, deudas, compras e impuestos</p></div>
+                        </div>
+                        <a href="#" class="btn-open-modal renov-button hover:!bg-white hover:!text-zinc-800 text-center w-full">Elegir Fuga Cero</a>
+                    </div>
+                    <!-- INTERVENCIÓN DIRECTA -->
+                    <div class="bg-renov-blue p-8 md:p-12 flex flex-col space-y-8 relative md:scale-105 z-10 shadow-2xl group rounded-2xl md:rounded-none mt-8 md:mt-0">
+                        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-renov-gold text-white px-6 py-2 text-xs font-black uppercase tracking-widest flex items-center gap-2 rounded-full md:rounded-none whitespace-nowrap"><span class="material-icons text-xs">timer</span>45 DÍAS</div>
+                        <div class="space-y-4 grow pt-4 md:pt-0">
+                            <div class="flex justify-between items-start"><h3 class="text-xl md:text-2xl font-black text-white uppercase">INTERVENCIÓN DIRECTA</h3></div>
+                            <p class="text-3xl md:text-4xl font-black text-white">$35,000</p>
+                            <p class="text-base md:text-lg italic font-bold text-renov-gold underline underline-offset-4">“Corrección del dinero”</p>
+                            <p class="text-base md:text-lg text-zinc-300">👉 Entramos a tu negocio a corregir fugas en tiempo real</p>
+                            <div class="pt-8 border-t border-white/10 flex items-center gap-3"><span class="material-icons text-white/40 text-sm">security</span><p class="text-xs md:text-sm text-zinc-400">Además te damos otras sorpresas revisando tus riesgos fiscales, contables y laborales</p></div>
+                        </div>
+                        <a href="#" class="btn-open-modal renov-button bg-renov-gold text-renov-blue hover:!bg-white hover:!text-zinc-800 text-center w-full">Elegir Intervención</a>
+                    </div>
+                    <!-- Proyecto ARQUITECTURA -->
+                    <div class="bg-white p-8 md:p-12 flex flex-col space-y-8 border border-zinc-200 hover:border-renov-blue transition-colors group rounded-2xl md:rounded-none mt-8 md:mt-0">
+                        <div class="space-y-4 grow">
+                            <div class="flex justify-between items-start"><h3 class="text-xl md:text-2xl font-black text-renov-blue uppercase">Proyecto ARQUITECTURA</h3></div>
+                            <p class="text-xl md:text-2xl font-bold text-zinc-400">Desde $150,000</p>
+                            <div class="space-y-1"><p class="text-[10px] md:text-xs font-black uppercase tracking-[0.3em] text-renov-gold">Estabilidad total</p><p class="text-base md:text-lg italic font-bold text-zinc-500">“Sistema financiero del negocio”</p></div>
+                            <p class="text-base md:text-lg text-zinc-600">👉 Construimos estructura completa de control del dinero</p>
+                            <div class="pt-8 border-t border-zinc-100 flex items-center gap-3"><span class="material-icons text-zinc-400 text-sm">shield</span><p class="text-xs md:text-sm text-zinc-400">Te regalamos servicios de 5 especialistas del área fiscal, reclutamiento, marketing, software y legal con valor de $30,000 pesos para que formes un escudo protector</p></div>
+                        </div>
+                        <a href="#" class="btn-open-modal renov-button hover:!bg-white hover:!text-zinc-800 text-center w-full">Elegir Arquitectura</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 8 — CÓMO TRABAJAMOS -->
+        <section class="py-16 md:py-32 bg-white">
+            <div class="renov-container px-8">
+                <div class="text-center mb-16 md:mb-24 space-y-4">
+                    <span class="text-renov-gold font-bold tracking-widest uppercase text-sm border border-renov-gold/30 rounded-full px-4 py-1.5 bg-renov-gold/5 inline-block">Filosofía</span>
+                    <h2 class="renov-heading-2 uppercase tracking-[0.2em] text-renov-blue">Cómo trabajamos</h2>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12 max-w-6xl mx-auto">
+                    <div class="p-8 md:p-10 rounded-3xl bg-zinc-50 border border-zinc-100 hover:shadow-xl hover:shadow-renov-blue/5 hover:-translate-y-1 transition-all duration-300 group flex flex-col h-full text-center md:text-left items-center md:items-start"><div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center border border-zinc-200 shadow-sm mb-6 md:mb-8 group-hover:border-renov-gold/40 transition-colors shrink-0"><span class="material-icons text-renov-gold text-3xl">support_agent</span></div><h4 class="text-xl md:text-2xl font-black text-renov-blue uppercase tracking-tight mb-4">Nunca te dejamos solo</h4><p class="text-zinc-500 text-base md:text-lg leading-relaxed flex-grow">Te acompañamos en todo el proceso. No entregamos recomendaciones y desaparecemos; intervenimos contigo hasta que el sistema funcione en la práctica.</p></div>
+                    <div class="p-8 md:p-10 rounded-3xl bg-zinc-50 border border-zinc-100 hover:shadow-xl hover:shadow-renov-blue/5 hover:-translate-y-1 transition-all duration-300 group flex flex-col h-full text-center md:text-left items-center md:items-start"><div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center border border-zinc-200 shadow-sm mb-6 md:mb-8 group-hover:border-renov-gold/40 transition-colors shrink-0"><span class="material-icons text-renov-gold text-3xl">gavel</span></div><h4 class="text-xl md:text-2xl font-black text-renov-blue uppercase tracking-tight mb-4">Decimos la verdad</h4><p class="text-zinc-500 text-base md:text-lg leading-relaxed flex-grow">Señalamos errores, fugas y malas decisiones directamente. Sin suavizar diagnósticos ni proteger prácticas que están afectando tu rentabilidad.</p></div>
+                    <div class="p-8 md:p-10 rounded-3xl bg-zinc-50 border border-zinc-100 hover:shadow-xl hover:shadow-renov-blue/5 hover:-translate-y-1 transition-all duration-300 group flex flex-col h-full text-center md:text-left items-center md:items-start"><div class="w-16 h-16 rounded-2xl bg-white flex items-center justify-center border border-zinc-200 shadow-sm mb-6 md:mb-8 group-hover:border-renov-gold/40 transition-colors shrink-0"><span class="material-icons text-renov-gold text-3xl">psychology</span></div><h4 class="text-xl md:text-2xl font-black text-renov-blue uppercase tracking-tight mb-4">Entendemos primero</h4><p class="text-zinc-500 text-base md:text-lg leading-relaxed flex-grow">Antes de proponer soluciones, analizamos a fondo cómo opera tu negocio. Cada acción parte de datos reales, no de supuestos.</p></div>
+                </div>
+                <div class="mt-16 md:mt-24 max-w-4xl mx-auto bg-renov-blue p-8 md:p-12 rounded-[2rem] text-center relative overflow-hidden shadow-2xl">
+                    <div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none"><span class="material-icons text-[10rem] md:text-[15rem]">security</span></div>
+                    <p class="text-xl md:text-3xl italic text-white font-light relative z-10 leading-snug">
+                        Aquí nunca se maquilla la realidad. <br class="hidden md:block" /> <span class="text-renov-gold font-bold">Se corrige a fondo.</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 9 — CIERRE -->
+        <section class="py-20 md:py-32 bg-renov-blue text-white text-center relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10 pointer-events-none">
+                <img src="https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg" alt="Final achievement" class="w-full h-full object-cover mix-blend-luminosity" />
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-renov-blue via-renov-blue/50 to-transparent pointer-events-none"></div>
+
+            <div class="renov-container px-6 md:px-8 max-w-4xl mx-auto space-y-12 md:space-y-16 relative z-10">
+                <div class="space-y-6 md:space-y-8">
+                    <h2 class="renov-heading-1 !text-white !text-4xl md:!text-5xl lg:!text-7xl !leading-[1.1] tracking-tight">Tu negocio ya genera dinero. El problema es que te falta claridad y control.</h2>
+                    <p class="text-lg md:text-3xl text-zinc-300 font-light italic leading-relaxed max-w-3xl mx-auto">Si no corriges las fugas hoy, vas a seguir creciendo con pérdidas ocultas.</p>
+                </div>
+
+                <div class="space-y-10 md:space-y-12 pt-6 md:pt-8 w-full md:w-auto">
+                    <a href="#" class="btn-open-modal renov-button bg-white text-renov-blue hover:!bg-renov-gold hover:!text-white text-lg md:text-2xl px-8 md:px-16 py-5 md:py-8 uppercase tracking-widest font-black inline-flex items-center justify-center gap-4 shadow-2xl shadow-renov-gold/10 hover:shadow-renov-gold/30 hover:-translate-y-1 transition-all duration-300 w-full sm:w-auto">
+                        <span class="material-icons text-2xl md:text-3xl">check_circle</span> Dejar de perder dinero hoy
+                    </a>
+                    <div class="inline-flex flex-col md:flex-row items-center justify-center gap-3 bg-white/5 border border-white/10 px-6 py-4 md:py-3 rounded-2xl md:rounded-full backdrop-blur-sm text-center">
+                        <span class="material-icons text-renov-gold text-2xl">verified</span>
+                        <p class="text-base md:text-xl font-medium text-white/90">RENOV te da claridad para que cada venta sí se convierta en utilidad.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODAL DE REGISTRO / AGENDAMIENTO -->
+        <div id="booking-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center">
+            <div id="booking-backdrop" class="absolute inset-0 bg-zinc-900/80 backdrop-blur-sm transition-opacity"></div>
+            
+            <div class="bg-white w-full h-full md:h-auto md:max-h-[90vh] max-w-2xl md:mx-auto shadow-2xl relative z-10 overflow-hidden flex flex-col">
+                <div class="bg-renov-blue p-6 md:p-8 flex justify-between items-center relative overflow-hidden">
+                    <div class="relative z-10">
+                        <span class="text-renov-gold font-bold tracking-widest uppercase text-xs">Paso 1 de 2</span>
+                        <h3 class="text-2xl md:text-3xl font-black text-white mt-1">Agenda tu diagnóstico</h3>
+                    </div>
+                    <button class="relative z-10 text-white/50 hover:text-white transition-colors p-2 hover:bg-white/10">
+                        <span class="material-icons text-3xl">close</span>
+                    </button>
+                    <div class="absolute -right-4 -bottom-4 opacity-10 pointer-events-none">
+                        <span class="material-icons text-8xl">calendar_month</span>
+                    </div>
+                </div>
+
+                <div class="p-6 md:p-10 overflow-y-auto">
+                    <div class="space-y-6">
+                        <p class="text-zinc-500 text-lg">Déjanos tus datos para enviarte la confirmación y el enlace de conexión a tu sesión.</p>
+                        <div class="space-y-5">
+                            <div class="space-y-2">
+                                <label class="block text-sm font-bold text-zinc-700 uppercase tracking-wide">Nombre completo</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"><span class="material-icons text-zinc-400">person</span></div>
+                                    <input type="text" class="w-full pl-12 pr-4 py-4 bg-zinc-50 border border-zinc-200 text-lg focus:outline-none focus:ring-2 focus:ring-renov-gold focus:border-transparent transition-all" placeholder="Ej. Juan Pérez" />
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="block text-sm font-bold text-zinc-700 uppercase tracking-wide">Correo electrónico</label>
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none"><span class="material-icons text-zinc-400">mail</span></div>
+                                    <input type="email" class="w-full pl-12 pr-4 py-4 bg-zinc-50 border border-zinc-200 text-lg focus:outline-none focus:ring-2 focus:ring-renov-gold focus:border-transparent transition-all" placeholder="tu@correo.com" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-6">
+                            <button type="button" class="renov-button bg-renov-blue text-white hover:!bg-renov-gold hover:!text-renov-blue w-full py-5 text-xl uppercase tracking-widest font-black inline-flex justify-center items-center gap-3 transition-colors shadow-lg hover:shadow-xl">
+                                Elegir fecha y hora <span class="material-icons">arrow_forward</span>
+                            </button>
+                            <p class="text-center text-zinc-400 text-sm mt-4 flex items-center justify-center gap-1"><span class="material-icons text-base">lock</span> Tus datos están seguros</p>
+                        </div>
+                    </div>
+
+                    <div class="hidden space-y-6">
+                        <p class="text-zinc-500 text-lg">Selecciona el día y la hora que mejor se adapten a tu agenda.</p>
+                        <div class="w-full bg-zinc-50 border-2 border-dashed border-zinc-200 h-[400px] flex flex-col items-center justify-center text-zinc-400 gap-3">
+                            <span class="material-icons text-5xl">event_available</span>
+                            <p class="font-medium text-lg">Widget de TidyCal / Calendly</p>
+                            <p class="text-sm">El iframe se incrustará aquí</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const modal = document.getElementById("booking-modal");
+            const backdrop = document.getElementById("booking-backdrop");
+            const openBtns = document.querySelectorAll(".btn-open-modal");
+            const closeBtn = modal?.querySelector("button");
+
+            if (modal && closeBtn) {
+                openBtns.forEach((btn) => {
+                    btn.addEventListener("click", (e) => {
+                        e.preventDefault();
+                        modal.classList.remove("hidden");
+                    });
+                });
+                closeBtn.addEventListener("click", () => {
+                    modal.classList.add("hidden");
+                });
+                modal.addEventListener("click", (e) => {
+                    if (e.target === modal || e.target === backdrop) {
+                        modal.classList.add("hidden");
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
